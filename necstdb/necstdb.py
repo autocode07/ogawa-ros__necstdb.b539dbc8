@@ -125,38 +125,6 @@ class necstdb:
             data = info + splitter + data
             _ = filepath.write_text(str(data))
 
-    def read_file(
-        self, name: str, asbytes: bool = False
-    ) -> Tuple[Union[str, bytes], Union[str, bytes]]:
-        """Read a file saved in the database.
-
-        Parameters
-        ----------
-        name
-            File name, extension inclusive.
-        asbytes
-            If True, the data will be returned as bytes.
-
-        Examples
-        --------
-        >>> db.read_file("example.txt")
-        "Some contents here.", "Original path: /path/to/example.txt"
-
-        """
-        if asbytes:
-            info, data = (
-                (self.path / name)
-                .read_bytes()
-                .split(b"\n=== Written by NECSTDB ===\n", 1)
-            )
-        else:
-            info, data = (
-                (self.path / name)
-                .read_text()
-                .split("\n=== Written by NECSTDB ===\n", 1)
-            )
-        return data, info
-
     def checkout(self, saveto: os.PathLike, compression: str = None) -> None:
         """Archive the database.
 
