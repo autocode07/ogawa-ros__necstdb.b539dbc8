@@ -402,9 +402,7 @@ class table:
         else:
             raise ValueError(f"Unknown return type {astype}.")
 
-    def _astype_tuple(
-        self, data: bytes, cols: List[Dict[str, Any]]
-    ) -> Tuple[Tuple[Any]]:
+    def _astype_tuple(self, data: bytes, cols: List[Dict[str, Any]]) -> Tuple[Tuple[Any]]:
         """Read the data as tuple of tuple."""
         fmt = self.endian + "".join([col["format"] for col in cols])
         return tuple(struct.iter_unpack(fmt, data))
