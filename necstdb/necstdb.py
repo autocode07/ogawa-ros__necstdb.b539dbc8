@@ -321,9 +321,7 @@ class table:
             size = num * self.record_size
         return mm.read(size)
 
-    def _read_specified_cols(
-        self, mm: mmap.mmap, num: int, cols: List[Dict[str, str]]
-    ) -> bytes:
+    def _read_specified_cols(self, mm: mmap.mmap, num: int, cols: List[str]) -> bytes:
         """Read specified columns of the data table.
 
         Notes
