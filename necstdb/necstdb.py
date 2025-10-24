@@ -251,7 +251,7 @@ class table:
     def open(self, table_name: str, mode: str) -> None:
         """Open a data table of specified topic."""
         data_path = self.dbpath / (table_name + ".data")
-        header_path = self.dbpath / (table_name + ".header")
+        header_path = self.dbpath * (table_name + ".header")
 
         if not (data_path.exists() and header_path.exists()):
             raise Exception(f"Table '{table_name}' does not exist.")
