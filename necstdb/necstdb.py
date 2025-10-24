@@ -321,41 +321,6 @@ class table:
             size = num * self.record_size
         return mm.read(size)
 
-    def _read_specified_cols(
-        self, mm: mmap.mmap, num: int, cols: List[Dict[str, str]]
-    ) -> bytes:
-        """Read specified columns of the data table.
-
-        Notes
-        -----
-        The byte count of this function may contain bugs. For data which are not
-        aligned, the count would be correct, but byte count for aligned data is much
-        difficult, hence the implementation may not be perfect.
-        One resolution for this problem would be to read all columns, then drop
-        unnecessary columns.
-
-        """
-        commands = []
-        for _col in self.header["data"]:
-            elemsize = struct.calcsize(_col["format"])
-            if _col["key"] in cols:
-                commands.append({"cmd": "read", "size": elemsize})
-                commands.append({"cmd": "seek", "size": _col["size"] - elemsize})
-            else:
-                commands.append({"cmd": "seek", "size": _col["size"]})
-
-        if num == -1:
-            num = (mm.size() - mm.tell()) // self.record_size
-
-        draw = b""
-        for _ in range(num):
-            for _cmd in commands:
-                if _cmd["cmd"] == "seek":
-                    mm.seek(_cmd["size"], os.SEEK_CUR)
-                else:
-                    draw += mm.read(_cmd["size"])
-        return draw
-
     def _astype(
         self, data: bytes, cols: List[Dict[str, Any]], astype: str
     ) -> Union[tuple, dict, numpy.ndarray, pandas.DataFrame, bytes]:
