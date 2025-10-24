@@ -75,15 +75,10 @@ class necstdb:
         self.endian = endian
 
         format_list = [dat["format"] for dat in config["data"]]
-
-        # Validate sizes
-        struct_sizes = utils.get_struct_sizes(format_list, endian)
         for dat, size in zip(config["data"], struct_sizes):
             dat["size"] = size
-        config["struct_indices"] = True
 
         data_path = self.path / (name + ".data")
-        header_path = self.path / (name + ".header")
 
         data_path.touch()
         with header_path.open("w") as f:
