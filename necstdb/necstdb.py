@@ -318,7 +318,7 @@ class table:
         if num == -1:
             size = num
         else:
-            size = num * self.record_size
+            size = self.record_size * num
         return mm.read(size)
 
     def _read_specified_cols(
