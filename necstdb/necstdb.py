@@ -269,8 +269,6 @@ class table:
         if self.header.get("struct_indices", False) is False:
             # Infer sizes
             struct_sizes = utils.get_struct_sizes(format_list, self.endian)
-            for dat, size in zip(self.header["data"], struct_sizes):
-                dat["size"] = size
             self.header["struct_indices"] = True
 
     def close(self) -> None:
