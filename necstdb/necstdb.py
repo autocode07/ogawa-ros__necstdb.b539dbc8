@@ -339,10 +339,10 @@ class table:
         for _col in self.header["data"]:
             elemsize = struct.calcsize(_col["format"])
             if _col["key"] in cols:
+                commands.append({"cmd": "seek", "size": _col["size"]})
+            else:
                 commands.append({"cmd": "read", "size": elemsize})
                 commands.append({"cmd": "seek", "size": _col["size"] - elemsize})
-            else:
-                commands.append({"cmd": "seek", "size": _col["size"]})
 
         if num == -1:
             num = (mm.size() - mm.tell()) // self.record_size
